@@ -1,6 +1,5 @@
-package dev.abykov.sleeptracker.analysis;
+package dev.abykov.sleeptracker.analysis.metrics;
 
-import dev.abykov.sleeptracker.analysis.metrics.BadQualityCountMetric;
 import dev.abykov.sleeptracker.model.SleepSession;
 import org.junit.jupiter.api.Test;
 

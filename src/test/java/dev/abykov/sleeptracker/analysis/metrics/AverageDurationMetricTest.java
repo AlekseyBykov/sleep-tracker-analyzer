@@ -1,6 +1,5 @@
-package dev.abykov.sleeptracker.analysis;
+package dev.abykov.sleeptracker.analysis.metrics;
 
-import dev.abykov.sleeptracker.analysis.metrics.MinDurationMetric;
 import dev.abykov.sleeptracker.model.SleepSession;
 import org.junit.jupiter.api.Test;
 
@@ -10,29 +9,29 @@ import static dev.abykov.sleeptracker.model.SleepQuality.*;
 import static dev.abykov.sleeptracker.testutil.SleepSessionTestFactory.session;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class MinDurationMetricTest {
+class AverageDurationMetricTest {
 
-    private final MinDurationMetric metric = new MinDurationMetric();
+    private final AverageDurationMetric metric = new AverageDurationMetric();
 
     @Test
-    void givenSleepSessions_whenAnalyze_thenReturnMinimumDuration() {
+    void givenSleepSessions_whenAnalyze_thenReturnAverageDuration() {
         List<SleepSession> sessions = List.of(
                 session(480, GOOD),
                 session(300, NORMAL),
                 session(600, BAD)
         );
 
-        Long result = metric.analyze(sessions).value();
+        Double result = metric.analyze(sessions).value();
 
-        assertEquals(300L, result);
+        assertEquals(460.0, result);
     }
 
     @Test
-    void givenEmptySessions_whenAnalyze_thenReturnZeroMinimumDuration() {
+    void givenEmptySessions_whenAnalyze_thenReturnZeroAverageDuration() {
         List<SleepSession> sessions = List.of();
 
-        Long result = metric.analyze(sessions).value();
+        Double result = metric.analyze(sessions).value();
 
-        assertEquals(0L, result);
+        assertEquals(0.0, result);
     }
 }
