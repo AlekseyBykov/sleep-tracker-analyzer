@@ -1,7 +1,8 @@
 package dev.abykov.sleeptracker;
 
-import dev.abykov.sleeptracker.analysis.AnalysisRegistry;
-import dev.abykov.sleeptracker.analysis.SleepFunction;
+import dev.abykov.sleeptracker.analysis.MetricRegistry;
+import dev.abykov.sleeptracker.analysis.SleepMetric;
+import dev.abykov.sleeptracker.model.SleepAnalysisResult;
 import dev.abykov.sleeptracker.model.SleepSession;
 import dev.abykov.sleeptracker.parser.SleepLogReader;
 import dev.abykov.sleeptracker.util.Logger;
@@ -18,13 +19,13 @@ public class SleepTrackerApp {
     public static void main(String[] args) throws IOException {
         Logger.info("Sleep Tracker started.");
 
-        List<SleepFunction> functions = AnalysisRegistry.createDefault();
+        List<SleepMetric<?>> metrics = MetricRegistry.createDefault();
 
-        Logger.info("Registered analysis functions: " + functions.size());
+        Logger.info("Registered analysis metrics: " + metrics.size());
 
         List<SleepSession> sessions = readSleepSessions();
 
-        printAnalysisResults(functions, sessions);
+        printAnalysisResults(metrics, sessions);
     }
 
     private static List<SleepSession> readSleepSessions() throws IOException {
@@ -32,17 +33,18 @@ public class SleepTrackerApp {
     }
 
     private static void printAnalysisResults(
-            List<SleepFunction> functions,
+            List<SleepMetric<?>> metrics,
             List<SleepSession> sessions
     ) {
-        functions.stream()
-                .map(function ->
-                        function.analyze(sessions))
-                .forEach(result ->
-                        System.out.printf(
-                                "%-35s : %s%n",
-                                result.description(),
-                                result.value()
-                        ));
+        metrics.forEach(
+                metric -> {
+                    SleepAnalysisResult<?> result = metric.analyze(sessions);
+
+                    System.out.printf(
+                            "%-35s : %s%n",
+                            metric.description(),
+                            result.value()
+                    );
+                });
     }
 }
