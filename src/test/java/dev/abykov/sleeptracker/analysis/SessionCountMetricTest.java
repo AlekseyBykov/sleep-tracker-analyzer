@@ -1,6 +1,6 @@
-package dev.abykov.sleeptracker.metrics;
+package dev.abykov.sleeptracker.analysis;
 
-import dev.abykov.sleeptracker.metrics.metrics.SessionCountMetric;
+import dev.abykov.sleeptracker.analysis.metrics.SessionCountMetric;
 import dev.abykov.sleeptracker.model.SleepSession;
 import org.junit.jupiter.api.Test;
 

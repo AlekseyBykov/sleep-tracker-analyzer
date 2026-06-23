@@ -1,8 +1,8 @@
-package dev.abykov.sleeptracker.metrics;
+package dev.abykov.sleeptracker.analysis;
 
-import dev.abykov.sleeptracker.metrics.chronotype.ChronotypeMetric;
-import dev.abykov.sleeptracker.metrics.metrics.*;
-import dev.abykov.sleeptracker.metrics.night.SleeplessNightsMetric;
+import dev.abykov.sleeptracker.analysis.chronotype.ChronotypeMetric;
+import dev.abykov.sleeptracker.analysis.metrics.*;
+import dev.abykov.sleeptracker.analysis.night.SleeplessNightsMetric;
 
 import java.util.List;
 

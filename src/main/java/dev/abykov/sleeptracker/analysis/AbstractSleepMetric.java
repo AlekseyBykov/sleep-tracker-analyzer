@@ -1,4 +1,4 @@
-package dev.abykov.sleeptracker.metrics;
+package dev.abykov.sleeptracker.analysis;
 
 import dev.abykov.sleeptracker.model.SleepAnalysisResult;
 import dev.abykov.sleeptracker.model.SleepSession;
