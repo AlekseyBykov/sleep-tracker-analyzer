@@ -11,7 +11,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class SleeplessNightsFunction extends AbstractSleepFunction {
+public class SleeplessNightsFunction extends AbstractSleepFunction<Long> {
 
     @Override
     protected String description() {
@@ -19,7 +19,7 @@ public class SleeplessNightsFunction extends AbstractSleepFunction {
     }
 
     @Override
-    protected Object calculate(List<SleepSession> sessions) {
+    protected Long calculate(List<SleepSession> sessions) {
         if (sessions.isEmpty()) {
             return 0L;
         }

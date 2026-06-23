@@ -6,7 +6,7 @@ import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.util.List;
 
-public class BadQualityCountFunction extends AbstractSleepFunction {
+public class BadQualityCountFunction extends AbstractSleepFunction<Long> {
 
     @Override
     protected String description() {
@@ -14,7 +14,7 @@ public class BadQualityCountFunction extends AbstractSleepFunction {
     }
 
     @Override
-    protected Object calculate(List<SleepSession> sessions) {
+    protected Long calculate(List<SleepSession> sessions) {
         return sessions.stream()
                 .filter(session -> session.quality() == SleepQuality.BAD)
                 .count();

@@ -5,7 +5,7 @@ import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.util.List;
 
-public class AverageDurationFunction extends AbstractSleepFunction {
+public class AverageDurationFunction extends AbstractSleepFunction<Double> {
 
     @Override
     protected String description() {
@@ -13,7 +13,7 @@ public class AverageDurationFunction extends AbstractSleepFunction {
     }
 
     @Override
-    protected Object calculate(List<SleepSession> sessions) {
+    protected Double calculate(List<SleepSession> sessions) {
         return sessions.stream()
                 .mapToLong(SleepSession::durationInMinutes)
                 .average()

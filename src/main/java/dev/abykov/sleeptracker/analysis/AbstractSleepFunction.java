@@ -5,11 +5,11 @@ import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.util.List;
 
-public abstract class AbstractSleepFunction implements SleepFunction {
+public abstract class AbstractSleepFunction<T> implements SleepFunction<T> {
 
     @Override
-    public final SleepAnalysisResult analyze(List<SleepSession> sessions) {
-        return new SleepAnalysisResult(
+    public final SleepAnalysisResult<T> analyze(List<SleepSession> sessions) {
+        return new SleepAnalysisResult<>(
                 description(),
                 calculate(sessions)
         );
@@ -17,5 +17,5 @@ public abstract class AbstractSleepFunction implements SleepFunction {
 
     protected abstract String description();
 
-    protected abstract Object calculate(List<SleepSession> sessions);
+    protected abstract T calculate(List<SleepSession> sessions);
 }

@@ -5,7 +5,7 @@ import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.util.List;
 
-public class MaxDurationFunction extends AbstractSleepFunction {
+public class MaxDurationFunction extends AbstractSleepFunction<Long> {
 
     @Override
     protected String description() {
@@ -13,7 +13,7 @@ public class MaxDurationFunction extends AbstractSleepFunction {
     }
 
     @Override
-    protected Object calculate(List<SleepSession> sessions) {
+    protected Long calculate(List<SleepSession> sessions) {
         return sessions.stream()
                 .mapToLong(SleepSession::durationInMinutes)
                 .max()

@@ -11,7 +11,7 @@ public final class AnalysisRegistry {
     private AnalysisRegistry() {
     }
 
-    public static List<SleepFunction> createDefault() {
+    public static List<SleepFunction<?>> createDefault() {
         return List.of(
                 new SessionCountFunction(),
                 new MinDurationFunction(),

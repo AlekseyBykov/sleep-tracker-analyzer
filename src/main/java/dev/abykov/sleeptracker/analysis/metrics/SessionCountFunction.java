@@ -5,7 +5,7 @@ import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.util.List;
 
-public class SessionCountFunction extends AbstractSleepFunction {
+public class SessionCountFunction extends AbstractSleepFunction<Integer> {
 
     @Override
     protected String description() {
@@ -13,7 +13,7 @@ public class SessionCountFunction extends AbstractSleepFunction {
     }
 
     @Override
-    protected Object calculate(List<SleepSession> sessions) {
+    protected Integer calculate(List<SleepSession> sessions) {
         return sessions.size();
     }
 }

@@ -18,7 +18,7 @@ public class SleepTrackerApp {
     public static void main(String[] args) throws IOException {
         Logger.info("Sleep Tracker started.");
 
-        List<SleepFunction> functions = AnalysisRegistry.createDefault();
+        List<SleepFunction<?>> functions = AnalysisRegistry.createDefault();
 
         Logger.info("Registered analysis functions: " + functions.size());
 
@@ -32,7 +32,7 @@ public class SleepTrackerApp {
     }
 
     private static void printAnalysisResults(
-            List<SleepFunction> functions,
+            List<SleepFunction<?>> functions,
             List<SleepSession> sessions
     ) {
         functions.stream()

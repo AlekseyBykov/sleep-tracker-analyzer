@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-public class ChronotypeFunction extends AbstractSleepFunction {
+public class ChronotypeFunction extends AbstractSleepFunction<Chronotype> {
 
     @Override
     protected String description() {
@@ -18,7 +18,7 @@ public class ChronotypeFunction extends AbstractSleepFunction {
     }
 
     @Override
-    protected Object calculate(List<SleepSession> sessions) {
+    protected Chronotype calculate(List<SleepSession> sessions) {
         List<SleepSession> nightSessions = filterNightSessions(sessions);
 
         if (nightSessions.isEmpty()) {

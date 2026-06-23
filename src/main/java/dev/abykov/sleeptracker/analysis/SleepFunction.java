@@ -5,7 +5,7 @@ import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.util.List;
 
-public interface SleepFunction {
+public interface SleepFunction<T> {
 
-    SleepAnalysisResult analyze(List<SleepSession> sessions);
+    SleepAnalysisResult<T> analyze(List<SleepSession> sessions);
 }
