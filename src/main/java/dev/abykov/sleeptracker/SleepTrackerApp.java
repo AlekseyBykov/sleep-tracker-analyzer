@@ -1,7 +1,7 @@
 package dev.abykov.sleeptracker;
 
-import dev.abykov.sleeptracker.analysis.MetricRegistry;
-import dev.abykov.sleeptracker.analysis.SleepMetric;
+import dev.abykov.sleeptracker.metrics.MetricRegistry;
+import dev.abykov.sleeptracker.metrics.SleepMetric;
 import dev.abykov.sleeptracker.model.SleepAnalysisResult;
 import dev.abykov.sleeptracker.model.SleepSession;
 import dev.abykov.sleeptracker.parser.SleepLogReader;

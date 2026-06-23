@@ -1,10 +1,9 @@
-package dev.abykov.sleeptracker.analysis.chronotype;
+package dev.abykov.sleeptracker.metrics.chronotype;
 
-import dev.abykov.sleeptracker.analysis.AbstractSleepMetric;
+import dev.abykov.sleeptracker.metrics.AbstractSleepMetric;
 import dev.abykov.sleeptracker.model.Chronotype;
 import dev.abykov.sleeptracker.model.SleepSession;
 
-import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;

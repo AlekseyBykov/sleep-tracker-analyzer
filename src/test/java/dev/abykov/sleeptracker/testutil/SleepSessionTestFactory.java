@@ -1,0 +1,35 @@
+package dev.abykov.sleeptracker.testutil;
+
+import dev.abykov.sleeptracker.model.SleepQuality;
+import dev.abykov.sleeptracker.model.SleepSession;
+
+import java.time.LocalDateTime;
+
+public final class SleepSessionTestFactory {
+
+    private SleepSessionTestFactory() {
+    }
+
+    public static SleepSession session(
+            long durationMinutes,
+            SleepQuality quality
+    ) {
+        LocalDateTime start = LocalDateTime.of(
+                2025,
+                10,
+                1,
+                22,
+                0
+        );
+
+        return new SleepSession(
+                start,
+                start.plusMinutes(durationMinutes),
+                quality
+        );
+    }
+
+    public static SleepSession session() {
+        return session(480, SleepQuality.GOOD);
+    }
+}

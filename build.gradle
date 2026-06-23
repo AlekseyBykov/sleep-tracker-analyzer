@@ -28,6 +28,12 @@ application {
 
 tasks.test {
     useJUnitPlatform()
+
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+        showStandardStreams = true
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -1,6 +1,6 @@
-package dev.abykov.sleeptracker.analysis.metrics;
+package dev.abykov.sleeptracker.metrics.metrics;
 
-import dev.abykov.sleeptracker.analysis.AbstractSleepMetric;
+import dev.abykov.sleeptracker.metrics.AbstractSleepMetric;
 import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.util.List;
