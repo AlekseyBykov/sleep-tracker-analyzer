@@ -1,6 +1,6 @@
 package dev.abykov.sleeptracker.analysis.night;
 
-import dev.abykov.sleeptracker.analysis.AbstractSleepFunction;
+import dev.abykov.sleeptracker.analysis.AbstractSleepMetric;
 import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.time.LocalDate;
@@ -11,7 +11,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class SleeplessNightsFunction extends AbstractSleepFunction<Long> {
+public class SleeplessNightsMetric extends AbstractSleepMetric<Long> {
 
     @Override
     public String description() {

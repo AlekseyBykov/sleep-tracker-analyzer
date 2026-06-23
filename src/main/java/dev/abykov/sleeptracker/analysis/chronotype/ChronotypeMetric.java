@@ -1,6 +1,6 @@
 package dev.abykov.sleeptracker.analysis.chronotype;
 
-import dev.abykov.sleeptracker.analysis.AbstractSleepFunction;
+import dev.abykov.sleeptracker.analysis.AbstractSleepMetric;
 import dev.abykov.sleeptracker.model.Chronotype;
 import dev.abykov.sleeptracker.model.SleepSession;
 
@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-public class ChronotypeFunction extends AbstractSleepFunction<Chronotype> {
+public class ChronotypeMetric extends AbstractSleepMetric<Chronotype> {
 
     @Override
     public String description() {

@@ -1,12 +1,12 @@
 package dev.abykov.sleeptracker.analysis.metrics;
 
-import dev.abykov.sleeptracker.analysis.AbstractSleepFunction;
+import dev.abykov.sleeptracker.analysis.AbstractSleepMetric;
 import dev.abykov.sleeptracker.model.SleepQuality;
 import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.util.List;
 
-public class BadQualityCountFunction extends AbstractSleepFunction<Long> {
+public class BadQualityCountMetric extends AbstractSleepMetric<Long> {
 
     @Override
     public String description() {

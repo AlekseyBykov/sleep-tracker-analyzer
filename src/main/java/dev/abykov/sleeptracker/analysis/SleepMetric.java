@@ -5,7 +5,7 @@ import dev.abykov.sleeptracker.model.SleepSession;
 
 import java.util.List;
 
-public interface SleepFunction<T> {
+public interface SleepMetric<T> {
 
     String description();
 
