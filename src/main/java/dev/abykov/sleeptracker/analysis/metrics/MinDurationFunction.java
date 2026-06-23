@@ -8,7 +8,7 @@ import java.util.List;
 public class MinDurationFunction extends AbstractSleepFunction<Long> {
 
     @Override
-    protected String description() {
+    public String description() {
         return "Minimum duration (minutes)";
     }
 

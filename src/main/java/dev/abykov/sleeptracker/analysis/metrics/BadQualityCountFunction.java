@@ -9,7 +9,7 @@ import java.util.List;
 public class BadQualityCountFunction extends AbstractSleepFunction<Long> {
 
     @Override
-    protected String description() {
+    public String description() {
         return "Bad quality sessions";
     }
 

@@ -2,6 +2,7 @@ package dev.abykov.sleeptracker;
 
 import dev.abykov.sleeptracker.analysis.AnalysisRegistry;
 import dev.abykov.sleeptracker.analysis.SleepFunction;
+import dev.abykov.sleeptracker.model.SleepAnalysisResult;
 import dev.abykov.sleeptracker.model.SleepSession;
 import dev.abykov.sleeptracker.parser.SleepLogReader;
 import dev.abykov.sleeptracker.util.Logger;
@@ -35,14 +36,15 @@ public class SleepTrackerApp {
             List<SleepFunction<?>> functions,
             List<SleepSession> sessions
     ) {
-        functions.stream()
-                .map(function ->
-                        function.analyze(sessions))
-                .forEach(result ->
-                        System.out.printf(
-                                "%-35s : %s%n",
-                                result.description(),
-                                result.value()
-                        ));
+        functions.forEach(
+                function -> {
+                    SleepAnalysisResult<?> result = function.analyze(sessions);
+
+                    System.out.printf(
+                            "%-35s : %s%n",
+                            function.description(),
+                            result.value()
+                    );
+                });
     }
 }

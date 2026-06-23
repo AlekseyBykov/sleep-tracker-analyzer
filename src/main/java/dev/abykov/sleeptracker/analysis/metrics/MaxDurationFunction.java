@@ -8,7 +8,7 @@ import java.util.List;
 public class MaxDurationFunction extends AbstractSleepFunction<Long> {
 
     @Override
-    protected String description() {
+    public String description() {
         return "Maximum duration (minutes)";
     }
 

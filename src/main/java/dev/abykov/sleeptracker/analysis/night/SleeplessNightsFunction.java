@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 public class SleeplessNightsFunction extends AbstractSleepFunction<Long> {
 
     @Override
-    protected String description() {
+    public String description() {
         return "Sleepless nights";
     }
 

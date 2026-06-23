@@ -1,7 +1,4 @@
 package dev.abykov.sleeptracker.model;
 
-public record SleepAnalysisResult<T>(
-        String description,
-        T value
-) {
+public record SleepAnalysisResult<T>(T value) {
 }

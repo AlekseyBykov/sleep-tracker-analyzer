@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 public class ChronotypeFunction extends AbstractSleepFunction<Chronotype> {
 
     @Override
-    protected String description() {
+    public String description() {
         return "Chronotype";
     }
 

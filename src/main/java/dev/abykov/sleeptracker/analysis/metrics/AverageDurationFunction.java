@@ -8,7 +8,7 @@ import java.util.List;
 public class AverageDurationFunction extends AbstractSleepFunction<Double> {
 
     @Override
-    protected String description() {
+    public String description() {
         return "Average duration (minutes)";
     }
 

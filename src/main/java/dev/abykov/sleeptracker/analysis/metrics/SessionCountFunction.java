@@ -8,7 +8,7 @@ import java.util.List;
 public class SessionCountFunction extends AbstractSleepFunction<Integer> {
 
     @Override
-    protected String description() {
+    public String description() {
         return "Total sleep sessions";
     }
 
