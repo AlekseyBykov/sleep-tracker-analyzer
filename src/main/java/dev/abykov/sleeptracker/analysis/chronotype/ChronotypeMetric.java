@@ -19,38 +19,22 @@ public class ChronotypeMetric extends AbstractSleepMetric<Chronotype> {
 
     @Override
     protected Chronotype calculate(List<SleepSession> sessions) {
-        List<SleepSession> nightSessions = filterNightSessions(sessions);
+        List<SleepSession> nightSessions = sessions.stream()
+                .filter(SleepSession::isNightSleep)
+                .toList();
 
         if (nightSessions.isEmpty()) {
             return Chronotype.UNKNOWN;
         }
 
-        Map<Chronotype, Long> counts = countChronotypes(nightSessions);
-
-        return determineDominantChronotype(counts);
-    }
-
-    private Chronotype classifyNight(SleepSession session) {
-        if (isOwl(session)) {
-            return Chronotype.OWL;
-        }
-
-        if (isLark(session)) {
-            return Chronotype.LARK;
-        }
-
-        return Chronotype.PIGEON;
-    }
-
-    private List<SleepSession> filterNightSessions(List<SleepSession> sessions) {
-        return sessions.stream()
-                .filter(SleepSession::isNightSleep)
-                .toList();
+        return determineDominantChronotype(
+                countChronotypes(nightSessions)
+        );
     }
 
     private Map<Chronotype, Long> countChronotypes(List<SleepSession> sessions) {
         return sessions.stream()
-                .map(this::classifyNight)
+                .map(Chronotype::classify)
                 .collect(
                         Collectors.groupingBy(
                                 Function.identity(),
@@ -81,15 +65,5 @@ public class ChronotypeMetric extends AbstractSleepMetric<Chronotype> {
                 .map(Map.Entry::getKey)
                 .findFirst()
                 .orElse(Chronotype.UNKNOWN);
-    }
-
-    private boolean isOwl(SleepSession session) {
-        return session.start().toLocalTime().isAfter(LocalTime.of(23, 0))
-                && session.end().toLocalTime().isAfter(LocalTime.of(9, 0));
-    }
-
-    private boolean isLark(SleepSession session) {
-        return session.start().toLocalTime().isBefore(LocalTime.of(22, 0))
-                && session.end().toLocalTime().isBefore(LocalTime.of(7, 0));
     }
 }
