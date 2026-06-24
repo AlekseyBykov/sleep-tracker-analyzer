@@ -4,11 +4,9 @@ import dev.abykov.sleeptracker.analysis.AbstractSleepMetric;
 import dev.abykov.sleeptracker.model.Chronotype;
 import dev.abykov.sleeptracker.model.SleepSession;
 
-import java.time.LocalTime;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 public class ChronotypeMetric extends AbstractSleepMetric<Chronotype> {
 
@@ -27,43 +25,51 @@ public class ChronotypeMetric extends AbstractSleepMetric<Chronotype> {
             return Chronotype.UNKNOWN;
         }
 
-        return determineDominantChronotype(
-                countChronotypes(nightSessions)
-        );
+        Map<Chronotype, Integer> chronotypes = countChronotypes(nightSessions);
+
+        return determineDominantChronotype(chronotypes);
     }
 
-    private Map<Chronotype, Long> countChronotypes(List<SleepSession> sessions) {
-        return sessions.stream()
-                .map(Chronotype::classify)
-                .collect(
-                        Collectors.groupingBy(
-                                Function.identity(),
-                                Collectors.counting()
-                        )
-                );
+    private Map<Chronotype, Integer> countChronotypes(List<SleepSession> sessions) {
+        Map<Chronotype, Integer> counts = new EnumMap<>(Chronotype.class);
+
+        for (SleepSession session : sessions) {
+            if (!session.isNightSleep()) {
+                continue;
+            }
+
+            Chronotype chronotype = Chronotype.classify(session);
+
+            counts.merge(
+                    chronotype,
+                    1,
+                    Integer::sum
+            );
+        }
+        return counts;
     }
 
-    private Chronotype determineDominantChronotype(Map<Chronotype, Long> counts) {
-        long maxCount = counts.values()
-                .stream()
-                .mapToLong(Long::longValue)
-                .max()
-                .orElse(0);
+    private Chronotype determineDominantChronotype(Map<Chronotype, Integer> counts) {
+        Chronotype dominantChronotype = Chronotype.UNKNOWN;
+        int maxCount = 0;
+        boolean hasTie = false;
 
-        long leaders = counts.values()
-                .stream()
-                .filter(count -> count == maxCount)
-                .count();
+        for (Map.Entry<Chronotype, Integer> entry : counts.entrySet()) {
+            int count = entry.getValue();
 
-        if (leaders > 1) {
+            if (count > maxCount) {
+                dominantChronotype = entry.getKey();
+                maxCount = count;
+                hasTie = false;
+            } else if (count == maxCount) {
+                hasTie = true;
+            }
+        }
+
+        if (hasTie) {
             return Chronotype.PIGEON;
         }
 
-        return counts.entrySet()
-                .stream()
-                .filter(entry -> entry.getValue() == maxCount)
-                .map(Map.Entry::getKey)
-                .findFirst()
-                .orElse(Chronotype.UNKNOWN);
+        return dominantChronotype;
     }
 }
